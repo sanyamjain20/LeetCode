@@ -10,14 +10,14 @@ public:
         for (int v : adj[u]) {
             if (v == par)
                 continue;
-            if (disc[v] == -1) {
+            else if (disc[v] == -1) {
                 dfs(adj, v, u, low, disc, s, timer, ans);
                 low[u] = min(low[u], low[v]);
                 if (low[v] > disc[u]) {
                     ans.push_back({u, v});
                 }
 
-            } else if (s[v]) {
+            } else {
                 low[u] = min(low[u], disc[v]);
             }
         }
